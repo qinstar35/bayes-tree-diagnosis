@@ -1,4 +1,4 @@
-"""训练两种模型，运行一份病例，并可生成浏览器报告。"""
+"""Train both models, run one case, and render a browser report."""
 import argparse
 import json
 from collections import Counter
@@ -13,7 +13,6 @@ NOTICE = "仅用于教学，不构成医疗建议或临床决策依据。"
 
 
 def evaluate(rows, labels, classifier):
-    # 分类器只收到 x。真实标签留在评估函数中统计 (真实类, 预测类)。
     pairs = Counter((row["label"], classifier(row["x"])) for row in rows)
     matrix = [[pairs[actual, predicted] for predicted in labels] for actual in labels]
     correct = sum(matrix[i][i] for i in range(len(labels)))
@@ -97,7 +96,7 @@ def main():
     parser.add_argument("--case", type=int, default=156, help="测试集本地行号")
     parser.add_argument("--depth", type=int, default=4, help="树的最大深度")
     parser.add_argument("--min-leaf", type=int, default=8, help="最小叶样本数")
-    parser.add_argument("--hide", nargs="+", default=[], metavar="FEATURE", help="将指定特征设为未观测，例如 E_123")
+    parser.add_argument("--hide", nargs="+", default=[], metavar="FEATURE", help="将指定特征设为未观测")
     parser.add_argument("--evaluate", action="store_true", help="运行 1000 例留出集评估")
     parser.add_argument("--html", type=Path, help="输出可离线打开的 HTML 报告")
     args = parser.parse_args()

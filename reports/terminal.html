@@ -1,0 +1,34 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8">
+<style>
+body{margin:0;background:#1f1f1f;font-family:Consolas,"Cascadia Code",monospace}
+.win{width:960px;margin:24px auto;background:#0c0c0c;border-radius:10px;overflow:auto;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.bar{background:#2d2d2d;color:#ddd;padding:8px 14px;font-size:14px}
+.body{padding:18px 18px 28px;font-size:15px;line-height:1.75;color:#e6e6e6}
+.prompt{color:#4ec9b0}
+.cmd{color:#ffffff}
+.out{color:#c8c8c8}
+.ok{color:#6ecb63}
+.dim{color:#888}
+</style>
+<div class="win">
+  <div class="bar">Windows PowerShell — D:\贝叶斯网络\my-knowledge-lab</div>
+  <div class="body">
+    <div><span class="prompt">PS D:\贝叶斯网络\my-knowledge-lab&gt;</span> <span class="cmd">python python-lab/run.py --case 156 --html reports/report.html</span></div>
+    <div><span class="prompt">PS D:\贝叶斯网络\my-knowledge-lab&gt;</span> <span class="cmd">python python-lab/run.py --case 156 --hide E_123 --html reports/missing.html</span></div>
+    <div><span class="prompt">PS D:\贝叶斯网络\my-knowledge-lab&gt;</span> <span class="cmd">python python-lab/run.py --case 156 --evaluate --html reports/evaluation.html</span></div>
+    <div><span class="prompt">PS D:\贝叶斯网络\my-knowledge-lab&gt;</span> <span class="cmd">python python-lab/run.py --case 1 --html reports/case1.html</span></div>
+    <div>&nbsp;</div>
+    <div class="out">== case test-156 ==</div>
+    <div class="out">gold: urti | bayes: urti <span class="ok">1.0000</span> | tree: urti</div>
+    <div>&nbsp;</div>
+    <div class="out">== leave-out evaluation (1000 cases) ==</div>
+    <div class="out">贝叶斯网络　　　　　　 <span class="ok">97.80%</span></div>
+    <div class="out">预剪枝决策树　　　　　 <span class="ok">85.80%</span>　17 节点 / 9 叶 / 深度 4</div>
+    <div class="out">未设预剪枝限制决策树　 <span class="ok">96.50%</span>　334 节点 / 180 叶 / 深度 18</div>
+    <div>&nbsp;</div>
+    <div class="out">== extra case test-1 ==</div>
+    <div class="out">gold: flu | bayes: flu <span class="ok">0.9999</span> | tree: flu</div>
+    <div>&nbsp;</div>
+    <div><span class="prompt">PS D:\贝叶斯网络\my-knowledge-lab&gt;</span> <span class="dim">_</span></div>
+  </div>
+</div>
