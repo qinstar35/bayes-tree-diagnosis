@@ -136,7 +136,16 @@ def main():
     if args.html:
         args.html.parent.mkdir(parents=True, exist_ok=True)
         args.html.write_text(render_report(result, all_features, labels), encoding="utf-8")
-    print(json.dumps(result, ensure_ascii=False, indent=2))
+    best_label, best_prob = posterior[0]
+    print(f"== case {result['case']} ==")
+    print(f"gold: {result['gold']} | bayes: {best_label} {best_prob:.4f} | tree: {result['prediction']['label']}")
+    if "evaluation" in result:
+        print()
+        print("== leave-out evaluation (1000 cases) ==")
+        for name, metrics in result["evaluation"].items():
+            size = metrics.get("size")
+            detail = f"  {size['nodes']} 节点 / {size['leaves']} 叶 / 深度 {size['depth']}" if size else ""
+            print(f"{name}  {metrics['accuracy']:.2%}{detail}")
 
 
 if __name__ == "__main__":
